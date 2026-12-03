@@ -24,6 +24,7 @@ export default function Login() {
 
       if (response.ok) {
         localStorage.setItem("shopName", data.shopName);
+        localStorage.setItem("role", data.role);
         localStorage.setItem("token", data.token);
         navigate("/dashboard");
       } else {

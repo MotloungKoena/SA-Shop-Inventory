@@ -23,7 +23,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("register")]
-    public async Task<IActionResult> Register([FromBody] User request)
+    public async Task<IActionResult> Register([FromBody] RegisterRequest request)
     {
         if (await _context.Users.AnyAsync(u => u.Email == request.Email))
             return BadRequest(new { message = "Email is already in use." });
@@ -32,7 +32,8 @@ public class AuthController : ControllerBase
         {
             ShopName = request.ShopName,
             Email = request.Email,
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.PasswordHash) // Hash the password!
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password),
+            Role = request.Role ?? "Owner" // Default to Owner if not specified
         };
 
         _context.Users.Add(user);
@@ -57,7 +58,8 @@ public class AuthController : ControllerBase
         {
             message = "Login successful!",
             shopName = user.ShopName,
-            token = token // Send the token to the frontend
+            role = user.Role,  
+            token = token 
         });
     }
 
@@ -88,4 +90,13 @@ public class LoginRequest
 {
     public string Email { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;
+}
+
+// ADDED THIS CLASS
+public class RegisterRequest
+{
+    public string ShopName { get; set; } = string.Empty;
+    public string Email { get; set; } = string.Empty;
+    public string Password { get; set; } = string.Empty;
+    public string? Role { get; set; } 
 }
