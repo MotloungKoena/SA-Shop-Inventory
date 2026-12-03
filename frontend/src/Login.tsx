@@ -16,7 +16,7 @@ export default function Login() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: email,
-          password: password,  //should be passwordHash so we hash the password
+          password: password,
         }),
       });
 
@@ -24,6 +24,7 @@ export default function Login() {
 
       if (response.ok) {
         localStorage.setItem("shopName", data.shopName);
+        localStorage.setItem("token", data.token);
         navigate("/dashboard");
       } else {
         alert(data.message);
@@ -42,11 +43,12 @@ export default function Login() {
 
         <form onSubmit={handleLogin}>
           <div className="input-group">
-            <label>Email</label>
+            <label>Email Address</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
               required
             />
           </div>
@@ -57,16 +59,17 @@ export default function Login() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
               required
             />
           </div>
 
           <button type="submit" className="register-btn">
-            Login
+            Log In
           </button>
         </form>
 
-        <p style={{ textAlign: "center", marginTop: "1.5rem", fontSize: "0.875rem", color: "#6b7280" }}>
+        <p style={{ textAlign: "center", marginTop: "2rem", fontSize: "0.9rem", color: "#64748b", marginBottom: 0 }}>
           Need an account? <Link to="/register" style={{ color: "#3b82f6", textDecoration: "none", fontWeight: "600" }}>Register here</Link>
         </p>
       </div>

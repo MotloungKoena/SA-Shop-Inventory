@@ -22,7 +22,6 @@ export default function Register() {
     e.preventDefault();
 
     try {
-      //this must match your backend port
       const response = await fetch("http://localhost:5142/api/auth/register", {
         method: "POST",
         headers: {
@@ -31,7 +30,7 @@ export default function Register() {
         body: JSON.stringify({
           shopName: formData.shopName,
           email: formData.email,
-          passwordHash: formData.password, // Note: we still sending plain text for now
+          passwordHash: formData.password,
         }),
       });
 
@@ -61,7 +60,7 @@ export default function Register() {
             <input
               type="text"
               name="shopName"
-              placeholder="e.g., Joe's Grocery"
+              placeholder="e.g., Koena's Grozari Sto"
               value={formData.shopName}
               onChange={handleChange}
               required
@@ -93,12 +92,12 @@ export default function Register() {
           </div>
 
           <button type="submit" className="register-btn">
-            Register
+            Create Account
           </button>
         </form>
 
-        <p style={{ textAlign: "center", marginTop: "1.5rem", fontSize: "0.875rem", color: "#6b7280" }}>
-          Already have an account? <Link to="/login" style={{ color: "#3b82f6", textDecoration: "none", fontWeight: "600" }}>Login here</Link>
+        <p style={{ textAlign: "center", marginTop: "2rem", fontSize: "0.9rem", color: "#64748b", marginBottom: 0 }}>
+          Already have an account? <Link to="/login" style={{ color: "#3b82f6", textDecoration: "none", fontWeight: "600" }}>Log in here</Link>
         </p>
       </div>
     </div>

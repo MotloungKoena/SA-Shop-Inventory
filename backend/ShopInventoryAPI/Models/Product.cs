@@ -15,5 +15,8 @@ public class Product
     public decimal CostPrice { get; set; }
     public decimal SellingPrice { get; set; }
     
-    public int StockQuantity { get; set; } 
+    public int ReorderPoint { get; set; } = 5; // Low stock alert threshold
+
+    // Navigation property for the ledger
+    public List<StockEvent> StockEvents { get; set; } = new();
 }
