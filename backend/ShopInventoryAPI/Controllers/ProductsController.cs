@@ -39,6 +39,7 @@ public class ProductsController : ControllerBase
     }
 
     // POST: api/products
+    [Authorize(Roles = "Owner")]   
     [HttpPost]
     public async Task<ActionResult<Product>> AddProduct(Product product)
     {
@@ -48,6 +49,7 @@ public class ProductsController : ControllerBase
     }
 
     // POST: api/products/{id}/adjust-stock
+    [Authorize(Roles = "Owner")]  
     [HttpPost("{id}/adjust-stock")]
     public async Task<IActionResult> AdjustStock(int id, [FromBody] StockAdjustmentRequest request)
     {
